@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=20mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{fontspec,xcolor,tabularx}
+\setmainfont{Lato}
+\definecolor{ink}{HTML}{162D44}
+\definecolor{teal}{HTML}{006F67}
+\definecolor{pale}{HTML}{E5F4EF}
+\definecolor{grey}{HTML}{455C70}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\fboxsep}{11pt}
+\newcommand{\tagg}[1]{{\color{teal}\bfseries\small #1}}
+\newcommand{\topline}[3]{\tagg{RESEARCH METHODS\quad / \quad FIELD GUIDE}\hfill\tagg{#1}\par\vspace{4mm}{\color{teal}\hrule height 1.1pt}\vspace{8mm}{\fontsize{28}{32}\selectfont\bfseries #2\par}\vspace{3mm}{\large\color{grey}#3\par}\vspace{4mm}}
+\newcommand{\boxx}[1]{\par\vspace{3mm}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\vspace{3mm}}
+\newcommand{\hd}[1]{\par\vspace{4mm}{\Large\bfseries #1}\par\vspace{2mm}}
+\newcommand{\roww}[3]{\par\vspace{4mm}\begin{minipage}[t]{.27\linewidth}\tagg{#1}\par\textbf{#2}\end{minipage}\hfill\begin{minipage}[t]{.71\linewidth}#3\end{minipage}\par\vspace{3mm}{\color{grey!25}\hrule}}
+\newcommand{\foot}[1]{\vfill\tagg{LAB PRACTICE\quad / \quad v1.0}\hfill{\small\color{grey}#1\quad / \quad \thepage}\newpage}
+\begin{document}\color{ink}\raggedright\fontsize{11.2}{14.6}\selectfont
+\topline{01\quad WORKFLOW}{From a question to a decision}{A practical workflow for research teams using GitHub, Gemini and Codex}
+\boxx{\textbf{One approved question per Issue.} A researcher defines what would change their mind. Gemini conducts the work. A separate Codex session checks the evidence. The researcher decides what the result means and what to do next.}
+\hd{Who does what?}
+\roww{01\quad PLAN}{Researcher}{Discuss the question with Codex. Check prior attempts, identify the strongest alternative explanation and agree on a comparison. Set a resource limit and an explicit stopping rule.}
+\roww{02\quad REGISTER}{GitHub Issue}{Record the hypothesis, controls, measurement, exclusions and deliverables before execution. A named human owns the Issue. Mark it Ready only when the plan and resources are approved.}
+\roww{03\quad EXECUTE}{Gemini}{Restate the plan and flag ambiguities. Work on a separate branch. Save commands, inputs, results, failures and costs. Identify the exact commit and evidence to review.}
+\roww{04\quad VERIFY}{Review Skill}{A fresh Gemini reviewer checks the submission. An independent Codex session then inspects the same revision against the original Issue. Return defects to the executor with a reproducible check.}
+\roww{05\quad DECIDE}{Researcher + Codex}{Use a new discussion to review the strongest result and counterexample. Decide whether to continue, pause, change the hypothesis or stop. Record the decision and what would reopen it.}
+\hd{What the supervisor receives}
+A short brief with one decision, links to the evidence and an explicit statement of uncertainty. A well-executed experiment with a negative result can pass review. A positive result with a broken control must go back for correction.
+\foot{Roles and handoffs}
+\topline{02\quad SETUP}{Run the first Issue}{Start with one small, reversible task. A GitHub repository and an Issue are enough for a manual trial.}
+\hd{1\quad Set up the research record}
+Copy the Issue template into the repository's .github/ISSUE\_TEMPLATE directory. Use a GitHub Project with a Stage field, or use labels. Put the human owner in Assignees. Record the executor, reviewer, dependencies and budget in the Issue.
+\boxx{\textbf{Backlog \quad › \quad Ready \quad › \quad Doing \quad › \quad Review \quad › \quad Done}\\[2mm]
+Use \textbf{Blocked} for missing inputs, conflicting instructions or insufficient resources. A revision returns to Doing. The person or agent making a change reads it back.}
+\hd{2\quad Give Gemini a bounded assignment}
+Send the Issue link and the execution prompt. For a new protocol, ask for a plan first. After approval, Gemini records the base version, verifies inputs and runs the smallest useful check. Log failed attempts as well as successful ones.
+\hd{3\quad Keep two kinds of review separate}
+\roww{Technical}{Codex reviewer}{Can another researcher reproduce the comparison? Look for data leakage, unfair budgets, missing observations and claims that exceed the measurements. Require traceable evidence for each finding.}
+\roww{Scientific}{Human lead}{Is the effect large enough to matter? Which assumption could reverse the conclusion? Ask Codex to challenge the interpretation. The lead records the decision.}
+\hd{4\quad Automate only an approved sequence}
+List Issue IDs, dependencies and a total spending cap in advance. Continue only after an independent pass on the exact revision, with no unresolved conditions. Stop at the first missing permission, evidence gap or hard limit. A change in research direction needs human approval.
+\boxx{\textbf{Optional Notion layer.} Keep experimental records on GitHub. Use Notion for a weekly update, a monthly technical report and a plain-language summary. Link back to the Issues so readers can check the evidence.}
+\foot{First run}
+\topline{03\quad EXAMPLE}{A result worth questioning}{Illustrative study with invented data. The example shows how technical acceptance and a research decision can differ.}
+\hd{Question}
+Can a shorter questionnaire reduce completion time by at least 20\% without reducing agreement with an independent reference by more than 2 percentage points?
+\hd{What the Issue fixes before the study}
+Use the same 100 synthetic records for both forms. Freeze scoring rules and reference labels. Compare median time across records and paired correctness. Report missing responses. This pilot checks the analysis workflow only.
+\boxx{\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\textbf{Measure} & \textbf{Long form} & \textbf{Short form} & \textbf{Change}\\[2mm]
+Median time & 10 min & 7 min & $-30$\%\\
+Agreement & 94/100 & 90/100 & $-4$ pp\\
+Missing responses & 0 & 0 & 0
+\end{tabularx}}
+\hd{What the reviewers catch}
+\roww{Gemini}{First delivery}{The draft says the short form met the target because it saved 30\% of the time. The internal reviewer notices that the draft omitted the agreement criterion.}
+\roww{Codex}{Technical check}{Check the paired counts. Both forms are correct on 88 records, only the long form on 6, only the short form on 2 and neither on 4. The corrected report meets the reporting requirements.}
+\roww{Human lead}{Scientific decision}{\textbf{Hold.} The short form misses the agreement threshold. Examine the six records where shortening lost a correct answer. Register any redesign as a new study before testing it.}
+\hd{How to present this at a lab meeting}
+“The short form was three minutes faster in our simulation. Agreement fell by four points, twice the allowed loss. We can close the analysis task, but we should keep the current form. No participant data were collected.”
+\boxx{\textbf{Try it in the companion kit.} The example includes all 100 synthetic rows, a small verification script, a sample Issue and a review record. No model account or GPU is needed to check the arithmetic.}
+\foot{Worked example}
+\end{document}
