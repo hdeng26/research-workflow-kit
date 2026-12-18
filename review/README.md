@@ -1,5 +1,7 @@
 # Running the review
 
+For automatic continuation see [the queue guide](../automation/README.md) and [limitations](../automation/LIMITATIONS.md). This page documents the single-review helper.
+
 ## Manual path
 
 Open [SKILL.md](research-review/SKILL.md) as instructions. No installation is required. If your agent supports local skills, import the research-review folder using its normal mechanism. Give role A and role B in [the review prompt](../prompts/03-review.md) to separate sessions. Keep both receipts with the delivery. Never paste restricted evidence into a new service.

@@ -4,6 +4,12 @@ A practical lab workflow for turning a research question into a reproducible exp
 
 [Read the three-page field guide](Research-Workflow.pdf) · [Try the worked example](example/README.md) · [Run your first study](docs/playbook.md)
 
+## Automatic review and continuation
+
+- **Already using Gemini or Antigravity?** Give it the [serial handoff prompt](prompts/06-gemini-loop.md) and the [Review Skill](review/research-review/SKILL.md). Gemini calls Codex after internal clearance and continues to the next approved Issue after verified acceptance.
+- **Prefer a terminal?** Use the [serial queue runner](automation/README.md) to invoke Gemini, Gemini pre-review and Codex in separate processes. Try the offline tests first.
+- **Before running either path**, read [limitations, costs and access requirements](automation/LIMITATIONS.md). The default CLI action only previews the plan.
+
 ## The workflow at a glance
 
 ~~~mermaid
@@ -15,7 +21,9 @@ flowchart TD
     D -->|Clear| E[Independent Codex technical review]
     E -->|Revision within limits| C
     E -->|Blocked or limit reached| H[Human intervention]
-    E -->|Pass| F[Researcher + Codex interpret results]
+    E -->|Pass| Q{Next approved Issue?}
+    Q -->|Yes, after verified handoff| C
+    Q -->|No| F[Researcher + Codex interpret results]
     F --> G[Record decision on GitHub]
     G -. optional .-> N[Notion reports]
 ~~~
@@ -42,7 +50,7 @@ python3 example/check.py
 
 ## What is automated?
 
-The kit works manually with separate chat sessions. The optional Python helper runs **one** independent Codex CLI review and checks its structured response. The Skill is a portable instruction file. It does not install a plugin, manage credentials, launch training, enforce spending, post comments, close Issues or schedule jobs. Those actions require separate setup and authorization. Any agent can be replaced by a human using the same inputs and acceptance criteria.
+The kit works manually with separate chat sessions. The standalone review helper checks one revision. The optional queue runner repeats that process across an approved list, handles bounded revisions and can comment and close Issues with explicit authorization. Setup, external resource limits, scheduling and GitHub Projects integration remain the operator’s responsibility. Any agent can be replaced by a human using the same inputs and acceptance criteria.
 
 **Technical PASS** means the specified work meets its acceptance criteria under the evidence inspected. A null or negative finding can pass. **Go / Hold / Pivot / Stop** is a separate human decision. AI review cannot certify scientific validity, ethics, safety or publication readiness.
 

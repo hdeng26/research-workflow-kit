@@ -1,0 +1,10 @@
+{
+  "repo": "OWNER/REPO",
+  "branch": "research/pilot",
+  "base": "REPLACE_WITH_FULL_STARTING_SHA",
+  "limits": "Two local document edits using existing synthetic evidence. No experiments or uploads. Stop on missing inputs.",
+  "issues": [
+    {"number": 11, "paths": ["report.md"], "approval": ""},
+    {"number": 12, "paths": ["discussion.md"], "approval": ""}
+  ]
+}

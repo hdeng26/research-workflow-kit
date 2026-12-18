@@ -28,3 +28,7 @@ Record the verdict outside the candidate commit. On any change rerun Stage A and
 ## Handoff
 
 Verify revision, evidence identity and independent reviewer record before changing status. A model response alone cannot authenticate a reviewer. The operator must check provenance and permissions. Give the human owner the record and prompts/04-decision.md. Only an explicitly approved batch may continue automatically.
+
+## Explicit serial-batch mode
+
+When the owner has approved an ordered queue and automatic continuation, follow prompts/06-gemini-loop.md from the kit root. Keep the executor, internal reviewer and external reviewer distinct. After internal clearance automatically invoke review/run_review.py on the exact revision using the packet format in review/README.md. Treat missing tools, permission prompts or inconsistent receipts as a stop. After verified technical completion, continue only to the next preapproved Issue. Return one batch brief for human scientific review. Preserve the full kit alongside this skill so its relative references are available. For a controller-managed run use automation/README.md instead. Never start two controllers.
